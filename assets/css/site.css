@@ -94,7 +94,7 @@ p, li, dd { text-wrap: pretty; }
   cursor: pointer;
 }
 .btn:hover { background: var(--red-deep); border-color: var(--red-deep); }
-.btn svg { width: 20px; height: 20px; flex: none; }
+.btn svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
 .btn--ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
 .btn--ghost:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
 .btn--light { background: var(--white); color: var(--red); border-color: var(--white); }
