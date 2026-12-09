@@ -330,7 +330,7 @@ p, li, dd { text-wrap: pretty; }
   position: fixed; right: 20px; bottom: 20px; z-index: 60;
   display: flex; align-items: center; gap: 10px;
   background: var(--ink); color: var(--white); text-decoration: none;
-  padding: 10px 16px 10px 10px; border: 2px solid var(--ink);
+  padding: 10px 16px 10px 10px; border: 2px solid var(--paper);
   font-family: var(--f-cond); font-weight: 700; font-size: 16px; letter-spacing: .06em; text-transform: uppercase;
   box-shadow: 6px 6px 0 var(--red);
   transition: transform .2s, box-shadow .2s;
@@ -338,7 +338,7 @@ p, li, dd { text-wrap: pretty; }
 .wa-float:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--red); }
 .wa-float i { width: 36px; height: 36px; background: #25d366; display: grid; place-items: center; }
 .wa-float svg { width: 22px; height: 22px; fill: #fff; }
-@media (max-width: 560px) { .wa-float span { display: none; } .wa-float { padding: 8px; right: 14px; bottom: 14px; } }
+@media (max-width: 560px) { .wa-float span { display: none; } .wa-float { padding: 0; right: 16px; bottom: 16px; background: #25d366; box-shadow: 4px 4px 0 var(--red); } .wa-float:hover { box-shadow: 5px 5px 0 var(--red); } .wa-float i { width: 54px; height: 54px; } .wa-float svg { width: 30px; height: 30px; } }
 
 .page-hero { border-bottom: 1px solid var(--line-strong); }
 .page-hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding-top: clamp(18px, 2.5vw, 32px); padding-bottom: clamp(28px, 3.5vw, 44px); }
