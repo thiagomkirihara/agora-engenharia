@@ -149,7 +149,7 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--f-cond); font-weight: 700; line-h
 @media (max-width: 420px) { .brand-name { font-size: 14px; letter-spacing: .1em; } .brand svg { width: 40px; height: 40px; } }
 
 .hero { position: relative; border-bottom: 1px solid var(--line-strong); overflow: hidden; }
-.hero > .wrap:not(.stamp) { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-top: clamp(40px, 7vw, 96px); padding-bottom: clamp(40px, 6vw, 80px); }
+.hero > .wrap:not(.stamp) { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-top: clamp(20px, 3vw, 40px); padding-bottom: clamp(36px, 5vw, 64px); }
 .hero h1 {
   font-size: clamp(46px, 7.4vw, 104px);
   font-weight: 800;
@@ -336,7 +336,7 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--f-cond); font-weight: 700; line-h
 @media (max-width: 560px) { .wa-float span { display: none; } .wa-float { padding: 8px; right: 14px; bottom: 14px; } }
 
 .page-hero { border-bottom: 1px solid var(--line-strong); }
-.page-hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding-top: clamp(32px, 5vw, 64px); padding-bottom: clamp(40px, 6vw, 80px); }
+.page-hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding-top: clamp(18px, 2.5vw, 32px); padding-bottom: clamp(36px, 5vw, 64px); }
 .page-hero h1 { font-size: clamp(42px, 6.2vw, 84px); text-transform: uppercase; font-weight: 800; line-height: .92; }
 .page-hero h1 em { font-style: normal; color: var(--red); }
 .page-hero .lede { font-size: clamp(18px, 1.6vw, 21px); color: var(--ink-2); margin: 24px 0 30px; max-width: 36em; }
@@ -483,3 +483,5 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--f-cond); font-weight: 700; line-h
 .person dd { margin: 2px 0 0; font-size: 16px; color: var(--ink-2); }
 @media (max-width: 1080px) { .team { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .person { grid-template-columns: 1fr; } .person .placeholder-photo { aspect-ratio: 4 / 3; } }
+main > .section--tight.grid-paper:first-child { padding-top: clamp(18px, 2.5vw, 32px); }
+.crumbs { margin-bottom: 18px; }
