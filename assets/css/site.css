@@ -473,3 +473,13 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--f-cond); font-weight: 700; line-h
 .h-lg { font-size: clamp(36px, 4.6vw, 60px); text-transform: uppercase; font-weight: 800; margin-bottom: 20px; }
 .mt { color: var(--ink-2); font-size: 19px; max-width: 30em; }
 .section--ink .h-lg, .section--red .h-lg { color: inherit; }
+.team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); border-left: 1px solid var(--line-strong); }
+.person { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 24px; padding: 28px; background: var(--white); border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.person .placeholder-photo { font-size: 12px; padding: 14px; }
+.person h3 { font-size: clamp(28px, 2.6vw, 36px); text-transform: uppercase; margin: 8px 0 16px; }
+.person dl { margin: 0 0 18px; border-top: 1px solid var(--line); }
+.person dl > div { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.person dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.person dd { margin: 2px 0 0; font-size: 16px; color: var(--ink-2); }
+@media (max-width: 1080px) { .team { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .person { grid-template-columns: 1fr; } .person .placeholder-photo { aspect-ratio: 4 / 3; } }
