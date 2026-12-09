@@ -250,7 +250,16 @@ p, li, dd { text-wrap: pretty; }
 .symptom .to { margin-top: auto; font-family: var(--f-mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--sand); }
 .symptom:hover .to { color: var(--white); }
 @media (max-width: 980px) { .symptoms { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 620px) { .symptoms { grid-template-columns: 1fr; } .symptom { min-height: 0; } }
+@media (max-width: 620px) {
+  .symptoms { grid-template-columns: 1fr; } .symptom { min-height: 0; }
+  .symptoms[data-carousel] { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-right: calc(-1 * var(--gut)); padding-right: var(--gut); border-left: 0; }
+  .symptoms[data-carousel]::-webkit-scrollbar { display: none; }
+  .symptoms[data-carousel] .symptom { flex: 0 0 84%; scroll-snap-align: start; border-left: 1px solid rgba(243,239,230,.2); }
+  .carousel-dots { display: flex; gap: 8px; margin-top: 18px; }
+  .carousel-dots button { width: 22px; height: 4px; padding: 0; border: 0; background: rgba(243,239,230,.28); cursor: pointer; transition: background .25s, width .25s; }
+  .carousel-dots button[aria-current="true"] { background: var(--sand); width: 36px; }
+}
+@media (min-width: 621px) { .carousel-dots { display: none; } }
 
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; counter-reset: s; }
 .step { position: relative; padding: 46px 26px 0 0; }

@@ -54,6 +54,47 @@
     });
   }
 
+  document.querySelectorAll("[data-carousel]").forEach(function (track) {
+    var items = Array.prototype.slice.call(track.children);
+    if (items.length < 2) return;
+    var mq = window.matchMedia("(max-width: 620px)");
+    var dots = document.createElement("div");
+    dots.className = "carousel-dots";
+    var buttons = items.map(function (item, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Ir para o item " + (i + 1));
+      b.addEventListener("click", function () { stop(); go(i); });
+      dots.appendChild(b);
+      return b;
+    });
+    track.insertAdjacentElement("afterend", dots);
+    var current = 0, timer = null, visible = false, stopped = false;
+    function go(i) {
+      current = (i + items.length) % items.length;
+      track.scrollTo({ left: items[current].offsetLeft - track.offsetLeft, behavior: "smooth" });
+    }
+    function mark() {
+      var x = track.scrollLeft, best = 0, d = Infinity;
+      items.forEach(function (it, i) { var dd = Math.abs(it.offsetLeft - track.offsetLeft - x); if (dd < d) { d = dd; best = i; } });
+      current = best;
+      buttons.forEach(function (b, i) { b.setAttribute("aria-current", i === best ? "true" : "false"); });
+    }
+    function stop() { stopped = true; clearInterval(timer); timer = null; }
+    function run() {
+      clearInterval(timer); timer = null;
+      if (stopped || reduce || !visible || !mq.matches) return;
+      timer = setInterval(function () { go(current + 1); }, 3800);
+    }
+    track.addEventListener("scroll", function () { window.requestAnimationFrame(mark); }, { passive: true });
+    ["touchstart", "pointerdown", "wheel", "keydown"].forEach(function (ev) { track.addEventListener(ev, stop, { passive: true }); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; run(); }, { threshold: 0.5 }).observe(track);
+    }
+    if (mq.addEventListener) mq.addEventListener("change", run);
+    mark();
+  });
+
   var form = document.getElementById("orcamento");
   if (form) {
     form.addEventListener("submit", function (ev) {
