@@ -497,3 +497,12 @@ main > .section--tight.grid-paper:first-child { padding-top: clamp(18px, 2.5vw, 
 .shot img { display: block; width: 100%; height: auto; }
 .shot figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 @media (max-width: 560px) { .shot figcaption { flex-direction: column; gap: 4px; } }
+.more-toggle { display: none; }
+@media (max-width: 760px) {
+  .js [data-collapse]:not(.is-open) .desc { display: none; }
+  .js .schedule[data-collapse]:not(.is-open) a { padding: 16px 0; align-items: center; }
+  .js .schedule[data-collapse]:not(.is-open) .go { grid-row: 2; align-self: center; width: 40px; height: 40px; }
+  .more-toggle { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; padding: 14px 16px; background: transparent; border: 1.5px solid var(--ink); color: var(--ink); font-family: var(--f-cond); font-weight: 700; font-size: 17px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  .more-toggle::after { content: "+"; font-family: var(--f-mono); font-size: 20px; line-height: 1; color: var(--red); }
+  .more-toggle[aria-expanded="true"]::after { content: "\2212"; }
+}

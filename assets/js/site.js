@@ -3,6 +3,24 @@
 
   var WA = "5511947315260";
 
+  document.documentElement.classList.add("js");
+
+  document.querySelectorAll("[data-collapse]").forEach(function (box) {
+    var labels = box.getAttribute("data-collapse").split("|");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "more-toggle";
+    btn.setAttribute("aria-expanded", "false");
+    if (box.id) btn.setAttribute("aria-controls", box.id);
+    btn.textContent = labels[0];
+    btn.addEventListener("click", function () {
+      var open = box.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? (labels[1] || labels[0]) : labels[0];
+    });
+    box.insertAdjacentElement("afterend", btn);
+  });
+
   var toggle = document.querySelector(".menu-toggle");
   if (toggle) {
     toggle.addEventListener("click", function () {
