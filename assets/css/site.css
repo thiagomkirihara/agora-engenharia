@@ -534,3 +534,8 @@ main > .section--tight.grid-paper:first-child { padding-top: clamp(18px, 2.5vw, 
 .chips li.hq { background: var(--red); border-color: var(--red); color: var(--white); }
 @media (max-width: 560px) { .city-group { grid-template-columns: 1fr; gap: 8px; } .city-label { margin: 0; } .chips li { font-size: 15.5px; padding: 5px 10px 4px; } }
 @keyframes nudge { 0%, 100% { transform: translateX(0); } 35%, 55% { transform: translateX(-56px); } }
+.city-label span { display: block; margin-top: 4px; color: var(--red); letter-spacing: .06em; }
+.chips li.is-hidden { display: none; }
+.chips .chip-more { padding: 0; border: 0; background: none; }
+.chips .chip-more button { font-family: var(--f-cond); font-weight: 700; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; padding: 6px 12px 5px; line-height: 1.2; background: var(--ink); color: var(--white); border: 1px solid var(--ink); cursor: pointer; }
+@media (max-width: 560px) { .chips .chip-more button { font-size: 15.5px; padding: 5px 10px 4px; } .city-label span { display: inline; margin: 0 0 0 8px; } }

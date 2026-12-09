@@ -100,6 +100,29 @@
     mark();
   });
 
+  document.querySelectorAll("ul[data-limit]").forEach(function (ul) {
+    var limit = parseInt(ul.getAttribute("data-limit"), 10);
+    var items = Array.prototype.slice.call(ul.children);
+    if (items.length <= limit + 1) return;
+    var extra = items.slice(limit);
+    extra.forEach(function (li) { li.classList.add("is-hidden"); });
+    var li = document.createElement("li");
+    li.className = "chip-more";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.setAttribute("aria-expanded", "false");
+    btn.textContent = "+ " + extra.length + " cidades";
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") !== "true";
+      extra.forEach(function (x) { x.classList.toggle("is-hidden", !open); });
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "Mostrar menos" : "+ " + extra.length + " cidades";
+      ul.appendChild(li);
+    });
+    li.appendChild(btn);
+    ul.appendChild(li);
+  });
+
   var form = document.getElementById("orcamento");
   if (form) {
     form.addEventListener("submit", function (ev) {
