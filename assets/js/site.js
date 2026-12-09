@@ -80,11 +80,16 @@
       current = best;
       buttons.forEach(function (b, i) { b.setAttribute("aria-current", i === best ? "true" : "false"); });
     }
-    function stop() { stopped = true; clearInterval(timer); timer = null; }
+    function stop() { stopped = true; clearInterval(timer); timer = null; track.classList.remove("nudge"); }
+    track.addEventListener("animationend", function () { track.classList.remove("nudge"); });
     function run() {
       clearInterval(timer); timer = null;
       if (stopped || reduce || !visible || !mq.matches) return;
-      timer = setInterval(function () { go(current + 1); }, 3800);
+      timer = setInterval(function () {
+        track.classList.remove("nudge");
+        void track.offsetWidth;
+        track.classList.add("nudge");
+      }, 3200);
     }
     track.addEventListener("scroll", function () { window.requestAnimationFrame(mark); }, { passive: true });
     ["touchstart", "pointerdown", "wheel", "keydown"].forEach(function (ev) { track.addEventListener(ev, stop, { passive: true }); });
