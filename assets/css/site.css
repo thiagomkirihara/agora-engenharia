@@ -539,3 +539,16 @@ main > .section--tight.grid-paper:first-child { padding-top: clamp(18px, 2.5vw, 
 .chips .chip-more { padding: 0; border: 0; background: none; }
 .chips .chip-more button { font-family: var(--f-cond); font-weight: 700; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; padding: 6px 12px 5px; line-height: 1.2; background: var(--ink); color: var(--white); border: 1px solid var(--ink); cursor: pointer; }
 @media (max-width: 560px) { .chips .chip-more button { font-size: 15.5px; padding: 5px 10px 4px; } .city-label span { display: inline; margin: 0 0 0 8px; } }
+.person .photo, .mini-person .photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; background: var(--paper); }
+.mini-person .photo { aspect-ratio: 1; }
+@media (max-width: 560px) { .person .photo { aspect-ratio: 1; max-width: 240px; } }
+.works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.work { margin: 0; background: var(--white); border: 1px solid var(--line-strong); padding: 10px; }
+.work img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.work figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.work figcaption span:last-child { color: var(--red); }
+@media (min-width: 1000px) { .works { grid-template-columns: repeat(3, minmax(0, 1fr)); } .works:has(> .work:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .works { grid-template-columns: 1fr; gap: 14px; } }
+.hero-shot { margin: 0; background: var(--white); border: 1px solid var(--line-strong); padding: 10px; }
+.hero-shot img { display: block; width: 100%; height: auto; }
+.hero-shot figcaption { display: flex; justify-content: space-between; margin-top: 10px; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
