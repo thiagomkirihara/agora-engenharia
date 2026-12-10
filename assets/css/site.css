@@ -552,3 +552,7 @@ main > .section--tight.grid-paper:first-child { padding-top: clamp(18px, 2.5vw, 
 .hero-shot { margin: 0; background: var(--white); border: 1px solid var(--line-strong); padding: 10px; }
 .hero-shot img { display: block; width: 100%; height: auto; }
 .hero-shot figcaption { display: flex; justify-content: space-between; margin-top: 10px; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.types.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1180px) { .types.five { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .types.five { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .types.five { grid-template-columns: 1fr; } }
